@@ -104,6 +104,15 @@
     }
     .hero h1 { margin: 0; font-size: 20px; color: var(--navy); }
     .hero p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .sync-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg); color: var(--muted);
+    }
+    .sync-pill.ok { background: var(--green-bg); border-color: #a7dfc0; color: var(--green); }
+    .sync-pill.err { background: var(--red-bg); border-color: #f5b8b8; color: var(--red); }
+    .sync-pill.busy { background: var(--amber-bg); border-color: #f3d19c; color: var(--amber); }
+
     .stats-row {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px;
     }
@@ -185,9 +194,7 @@
       margin-bottom: 18px; line-height: 1.55;
     }
     .choices { display: flex; flex-direction: column; gap: 10px; }
-    .choice-row {
-      display: flex; align-items: stretch; gap: 8px;
-    }
+    .choice-row { display: flex; align-items: stretch; gap: 8px; }
     .choice-btn {
       flex: 1; text-align: left; padding: 12px 14px;
       border: 1.5px solid var(--border); border-radius: 7px; background: #fff;
@@ -201,35 +208,19 @@
       justify-content: center; font-weight: 700; font-size: 13px; color: var(--navy);
       margin-top: 1px;
     }
-    .choice-btn.selected {
-      border-color: var(--blue); background: var(--blue-soft);
-    }
-    .choice-btn.selected .choice-letter {
-      background: var(--blue); color: #fff; border-color: var(--blue);
-    }
-    .choice-btn.correct {
-      border-color: var(--green); background: var(--green-bg);
-    }
-    .choice-btn.correct .choice-letter {
-      background: var(--green); color: #fff; border-color: var(--green);
-    }
-    .choice-btn.wrong {
-      border-color: var(--red); background: var(--red-bg);
-    }
-    .choice-btn.wrong .choice-letter {
-      background: var(--red); color: #fff; border-color: var(--red);
-    }
-    .choice-btn.struck .choice-text {
-      text-decoration: line-through; opacity: 0.45;
-    }
+    .choice-btn.selected { border-color: var(--blue); background: var(--blue-soft); }
+    .choice-btn.selected .choice-letter { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .choice-btn.correct { border-color: var(--green); background: var(--green-bg); }
+    .choice-btn.correct .choice-letter { background: var(--green); color: #fff; border-color: var(--green); }
+    .choice-btn.wrong { border-color: var(--red); background: var(--red-bg); }
+    .choice-btn.wrong .choice-letter { background: var(--red); color: #fff; border-color: var(--red); }
+    .choice-btn.struck .choice-text { text-decoration: line-through; opacity: 0.45; }
     .strike-btn {
       width: 38px; border: 1px solid var(--border); border-radius: 7px;
       background: #f8fafc; color: var(--muted); font-size: 14px; font-weight: 700;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .strike-btn.active {
-      background: #e2e8f0; color: var(--text); border-color: #94a3b8;
-    }
+    .strike-btn.active { background: #e2e8f0; color: var(--text); border-color: #94a3b8; }
 
     /* Explanation Box */
     .exp-box {
@@ -279,8 +270,8 @@
       padding: 16px; z-index: 100;
     }
     .modal {
-      background: #fff; border-radius: 10px; width: 100%; max-width: 560px;
-      max-height: 88vh; display: flex; flex-direction: column;
+      background: #fff; border-radius: 10px; width: 100%; max-width: 580px;
+      max-height: 90vh; display: flex; flex-direction: column;
       overflow: hidden; box-shadow: 0 12px 32px rgba(0,0,0,0.28);
     }
     .modal-head {
@@ -294,11 +285,24 @@
       display: flex; justify-content: flex-end; gap: 8px; background: #f8fafc;
     }
     .btn {
-      padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 600;
+      padding: 8px 13px; border-radius: 6px; font-size: 13px; font-weight: 600;
       border: 1px solid var(--border); background: #fff; color: var(--text);
     }
     .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .btn.success { background: var(--green); color: #fff; border-color: var(--green); }
     .btn.danger { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .field-group { margin-bottom: 10px; }
+    .field-group label { display: block; font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+    .input-box {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 13px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .sync-card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; margin-bottom: 14px;
+    }
+    .sync-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
     /* Navigator Grid */
     .nav-grid {
@@ -327,9 +331,7 @@
       font-variant-numeric: tabular-nums; margin-bottom: 10px;
       overflow-x: auto; white-space: nowrap;
     }
-    .calc-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-    }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .calc-key {
       padding: 13px 0; border-radius: 6px; font-size: 16px; font-weight: 700;
       background: #f1f5f9; border: 1px solid var(--border); color: var(--text);
@@ -351,13 +353,14 @@
     .score-sub { font-size: 12px; color: var(--muted); }
 
     textarea.json-box {
-      width: 100%; min-height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      width: 100%; min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px; padding: 10px; border: 1px solid var(--border); border-radius: 6px;
     }
     .toast {
       position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
       background: #111827; color: #fff; padding: 9px 16px; border-radius: 999px;
       font-size: 13px; font-weight: 500; z-index: 200; box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      max-width: 90vw; text-align: center;
     }
   </style>
 </head>
@@ -373,6 +376,7 @@
       <span class="timer-pill hidden" id="timerPill">00:00</span>
       <button class="tb-btn hidden" id="btnCalc" onclick="openCalc()" title="Calculator">Calc</button>
       <button class="tb-btn hidden" id="btnFlag" onclick="toggleFlagCurrent()" title="Flag for Review">⚑ Flag</button>
+      <button class="tb-btn" id="btnSyncQuick" onclick="quickSync()" title="Sync with Cloud">↻ Sync</button>
       <button class="tb-btn" id="btnData" onclick="openDataModal()">Data &amp; Sync</button>
       <button class="tb-btn hidden" id="btnHome" onclick="confirmExitToHome()">Exit</button>
     </div>
@@ -395,7 +399,7 @@
             <h1>BCSE Prometric Simulator</h1>
             <p>Offline-first Zuku Q&amp;A bank · 58.7 sec/item real exam pacing</p>
           </div>
-          <span class="q-tag" id="offlineBadge">Offline Ready</span>
+          <button class="sync-pill" id="syncBadge" onclick="openDataModal()">Local Only</button>
         </div>
 
         <div class="stats-row">
@@ -592,22 +596,55 @@
     </div>
   </div>
 
-  <!-- DATA & SYNC MODAL -->
+  <!-- DATA & CLOUD SYNC MODAL -->
   <div class="modal-backdrop hidden" id="modalData" onclick="if(event.target===this) closeDataModal()">
     <div class="modal">
       <div class="modal-head">
-        <span>Data, Settings &amp; JSON Sync</span>
+        <span>Cloud Sync (Private Gist) &amp; Data</span>
         <button class="tb-btn" onclick="closeDataModal()">✕</button>
       </div>
       <div class="modal-body">
+
+        <div class="sync-card">
+          <div class="section-label" style="margin-top:0;">GitHub Private Gist Sync (iPhone ↔ Android)</div>
+          <p style="font-size:12px; color:var(--muted); margin:0 0 10px;">
+            Syncs all imported questions, mistakes, flags, and scores automatically. Leave Gist ID blank on your first phone to create a new private Gist, then paste the same Token + Gist ID on your second phone.
+          </p>
+          <div class="field-group">
+            <label for="gistToken">GitHub Personal Access Token (gist scope only)</label>
+            <input type="password" id="gistToken" class="input-box" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" />
+          </div>
+          <div class="field-group">
+            <label for="gistId">Private Gist ID (auto-filled on first sync)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="text" id="gistId" class="input-box" placeholder="Leave empty to create new private Gist" autocomplete="off" />
+              <button class="btn" onclick="copyGistId()">Copy</button>
+            </div>
+          </div>
+          <label class="toggle-item" style="margin:8px 0 10px; background:#fff;">
+            <span>Auto-Sync when online</span>
+            <span class="switch">
+              <input type="checkbox" id="optAutoSync" onchange="saveSyncConfig(false)" />
+              <span class="slider"></span>
+            </span>
+          </label>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn success" onclick="saveAndSyncNow()">Save &amp; Sync Now</button>
+            <button class="btn" onclick="manualPullGist()">Pull from Cloud</button>
+            <button class="btn" onclick="manualPushGist()">Push to Cloud</button>
+            <button class="btn" onclick="disconnectGist()">Disconnect</button>
+          </div>
+          <div class="sync-meta" id="syncStatusText">Not connected.</div>
+        </div>
+
         <div class="section-label" style="margin-top:0;">Import New Chapter Questions (JSON)</div>
-        <p style="font-size:13px; color:var(--muted); margin:0 0 8px;">
-          Paste a JSON array of questions (or a full backup JSON) below to merge into your offline bank.
+        <p style="font-size:12px; color:var(--muted); margin:0 0 8px;">
+          Paste a JSON array of questions below — they will merge locally and auto-sync to your other phone.
         </p>
         <textarea class="json-box" id="importArea" placeholder='[{"id":"phys2-q1","chapter":"Physiology — Part 2","topic":"Cardiovascular","question":"...","choices":["A","B","C","D","E"],"correctIndex":0,"explanation":"...","arabicHint":"..."}]'></textarea>
         <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
           <button class="btn primary" onclick="importJSON()">Import &amp; Merge JSON</button>
-          <button class="btn" onclick="exportBackup()">Download Backup JSON</button>
+          <button class="btn" onclick="exportBackup()">Download Backup</button>
           <button class="btn" onclick="copyBackup()">Copy Backup</button>
         </div>
 
@@ -627,6 +664,8 @@
 const DEFAULT_QUESTIONS = [{"id": "phys1-q1", "chapter": "Physiology — Part 1", "topic": "Pain & Nutrition", "question": "Which of the following correctly describes the function of second order neurons in the pain pathway?", "choices": ["Dampen the pain response by inhibiting excitatory neurotransmitters", "Transduce painful stimuli into electrical impulses that are then carried to the spinal cord", "Transfer a stimulus from the periphery to interneurons within the spinal cord", "Receive signals from peripheral nerves into the spinal cord and transmit them to the brain", "Amplification of a sensory impulse from the nociceptors to maximize the pain response"], "correctIndex": 3, "explanation": "Second order neurons (in the spinal cord) receive signals from peripheral nerves and transmit them to the brain. First order neurons transduce stimuli into electrical impulses and carry them to the spinal cord; interneurons amplify/dampen signals in the spinal cord; third order neurons project from the thalamus to the cerebral cortex for perception.", "arabicHint": "الـ 2nd order neuron وظيفتها تستقبل الإشارة من الأعصاب الطرفية وتطلعها للمخ (الـ 1st order بتعمل transduction والـ interneurons بتعمل amplification)."}, {"id": "phys1-q2", "chapter": "Physiology — Part 1", "topic": "Pain & Nutrition", "question": "Which of the following most correctly defines pain?", "choices": ["The physiologic cascade that follows adverse mechanical, thermal, or chemical stimuli at nociceptors", "An unpleasant sensory and emotional experience caused by actual or potential tissue damage", "Sensation of tissue damage received by special pain receptors and relayed by specific pain pathways", "The behavioral and physiologic response to somatic and visceral input from damaged nerve endings", "A protective response that alerts a patient to the possibility of external or internal injury"], "correctIndex": 1, "explanation": "Pain is defined by the IASP as an unpleasant sensory AND emotional experience caused by actual or potential tissue damage. Nociception is the physiologic process alone.", "arabicHint": "تعريف الـ Pain لازم فيه كلمة emotional experience، أما الآلية الفسيولوجية لوحدها فدي Nociception."}, {"id": "phys1-q3", "chapter": "Physiology — Part 1", "topic": "Pain & Nutrition", "question": "Which of the following is the correct term for the neuroanatomic changes that cause exaggerated pain states?", "choices": ["Dysphoria", "Tolerance", "Wind-up", "Nociception", "Analgesia"], "correctIndex": 2, "explanation": "Wind-up (central sensitization) occurs when spinal neurons are bombarded by repetitive C-fiber impulses, releasing glutamate and activating normally closed NMDA receptors. This leads to hyperalgesia (lower pain threshold) and allodynia (pain from normally non-painful stimuli). NMDA antagonists like ketamine prevent wind-up.", "arabicHint": "الـ Wind-up بيحصل لما مستقبلات NMDA تتنشط بالـ glutamate، وبيمنعه الكيتامين (Ketamine)."}, {"id": "phys1-q4", "chapter": "Physiology — Part 1", "topic": "Pain & Nutrition", "question": "Which of the following correctly describes the function of nociceptors?", "choices": ["Transduce painful stimuli into electrical signals for transmission to the spinal cord and brain", "Project noxious stimuli to the brain after modulation of the impulse in the spinal cord", "Perceive innocuous stimuli in the cerebral cortex and coordinate the emotional and physical response", "Transmit uncomfortable stimuli via A-beta fibers to first order neurons in the spinal cord", "Modulate nerve impulses arriving from the periphery into the spinal cord"], "correctIndex": 0, "explanation": "Nociceptors are free nerve endings on A-delta and C afferent fibers in the skin, subcutis, viscera, joints, periosteum, and muscle. They transduce painful/noxious stimuli into electrical signals. A-beta fibers (Meissner's, Merkel's, Pacini's, Ruffini's) normally respond to non-noxious touch, pressure, vibration, and motion.", "arabicHint": "الـ Nociceptors هي مستقبلات على A-delta و C fibers بتعمل Transduction (تحويل الألم لإشارة كهربائية)."}, {"id": "phys1-q5", "chapter": "Physiology — Part 1", "topic": "Pain & Nutrition", "question": "Which of the following patients is most likely to be suffering from neuropathic pain?", "choices": ["Acute laceration on the flank of a horse", "Ovariohysterectomy in a cat", "Canine or feline castration", "Horse with chronic laminitis", "Cat with abscess"], "correctIndex": 3, "explanation": "Neuropathic pain originates in the nervous system from direct nerve damage or chronic pain reorganization, persisting even after tissue healing. It responds poorly to opioids and NSAIDs and is treated with gabapentin, amitriptyline, amantadine, or dextromethorphan.", "arabicHint": "الـ Neuropathic pain بيكون في الحالات المزمنة زي chronic laminitis في الخيول، وعلاجه Gabapentin مش NSAIDs."}, {"id": "phys1-q6", "chapter": "Physiology — Part 1", "topic": "Pain & Nutrition", "question": "When treating an animal with 3rd degree burns, what changes are needed in the MER (Metabolic Energy Requirement) to ensure adequate nutrition?", "choices": ["Multiply RER by 2–3", "MER should remain the same", "Multiply RER by 15", "Divide MER by 0.8", "Divide MER by 0.3"], "correctIndex": 0, "explanation": "The metabolic requirements of severely burned animals increase substantially, so multiply RER by 2–3 to determine MER. Extraparental nutritional support (feeding tubes or IV feeding) may be needed if intake is <85% of calculated MER.", "arabicHint": "الحروق الشديدة بتضاعف احتياج الطاقة، فنضرب الـ RER في 2 لـ 3."}, {"id": "phys1-q7", "chapter": "Physiology — Part 1", "topic": "Pain & Nutrition", "question": "A 7-year-old female spayed DSH cat (BCS 3/5) weighs 11.4 lb (5.18 kg). Her new dry food has 135 kcal/cup. Using the linear formula RER = (30 × body weight in kg) + 70, and assuming MER = 1.2 × RER for an adult neutered cat, how many cups of the new food should she eat per day to maintain her weight?", "choices": ["2.5 cups", "1 cup", "2 cups", "3/4 cup", "1.5 cups"], "correctIndex": 2, "explanation": "RER = (30 × 5.18) + 70 = 225.4 ≈ 225 kcal/day. MER = 1.2 × 225 = 270 kcal/day. At 135 kcal/cup, 270 / 135 = 2 cups/day. Note: the linear formula is acceptable for animals between 2 and 45 kg; otherwise use exponential RER = 70 × (BW in kg)^0.75.", "arabicHint": "استخدم الآلة الحاسبة فوق: (30 × 5.18) + 70 = 225، اضرب في 1.2 = 270، اقسم على 135 = 2 كوب."}, {"id": "phys1-q8", "chapter": "Physiology — Part 1", "topic": "Pain & Nutrition", "question": "Which complication of diabetes mellitus is seen in dogs but not in cats?", "choices": ["Pancreatitis", "Cataracts", "Hepatic lipidosis", "Plantigrade neuropathy", "Urinary tract infections"], "correctIndex": 1, "explanation": "Diabetic cataracts are a very common complication of diabetes mellitus in dogs (due to sorbitol accumulation in the lens), whereas they are rare in cats. Conversely, plantigrade neuropathy (dropped hocks) is a classic feline diabetic complication.", "arabicHint": "المياه البيضاء (Cataracts) في الكلاب مع السكر، أما الـ Plantigrade stance فدي مشهورة في القطط."}, {"id": "phys1-q9", "chapter": "Physiology — Part 1", "topic": "Germ Layers", "question": "The heart develops from which one of the following germ cell layers in the embryo?", "choices": ["Endoderm", "Ectoderm and endoderm", "None of these", "Ectoderm", "Mesoderm"], "correctIndex": 4, "explanation": "The mesoderm (middle layer of the inner cell mass) forms the circulatory, skeletal, muscular, and urinary systems.", "arabicHint": "الـ Mesoderm بيعمل القلب والدورة الدموية والعضلات والعظم والجهاز البولي."}, {"id": "phys1-q10", "chapter": "Physiology — Part 1", "topic": "Germ Layers", "question": "The embryonic oral vestibule develops from which one of the following germ cell layers in the embryo?", "choices": ["Mesoderm", "Adjacent layers of mesoderm and endoderm", "Adjacent layers of ectoderm and mesoderm", "Endoderm", "Ectoderm"], "correctIndex": 4, "explanation": "The oral vestibule is formed from an invagination of the ectoderm (along with linings of the mouth, anus, nostrils, epidermis, tooth enamel, and nervous system).", "arabicHint": "بطانة الفم والشرج وفتحات الأنف والـ oral vestibule كلهم من الـ Ectoderm."}, {"id": "phys1-q11", "chapter": "Physiology — Part 1", "topic": "Germ Layers", "question": "From which one of the following embryonic layers is the central nervous system formed?", "choices": ["Archenteron and gastrula", "Splanchnopleuric mesenchyme", "Lateral mesoderm and endoderm", "Ectoderm", "Mesoderm"], "correctIndex": 3, "explanation": "The ectoderm forms the nervous system (central and peripheral — brain, spine, and peripheral nerves), as well as tooth enamel, epidermis, linings of mouth/anus/nostrils, sweat glands, hair, and nails/hooves.", "arabicHint": "الجهاز العصبي كله (CNS & PNS) من الـ Ectoderm."}, {"id": "phys1-q12", "chapter": "Physiology — Part 1", "topic": "Germ Layers", "question": "From which one of the following embryonic tissues are the testicles and ovaries formed?", "choices": ["Gastrula", "Mesoderm", "Coelomocytes", "Endoderm and ectoderm", "Splanchnopleure"], "correctIndex": 1, "explanation": "Most of the internal reproductive system (gonads — testicles and ovaries — and genital ducts, except the posterior vagina and vestibule) are formed by the mesoderm.", "arabicHint": "الـ Gonads (الخصيتين والمبايض) ومعظم الجهاز التناسلي الداخلي من الـ Mesoderm."}, {"id": "phys1-q13", "chapter": "Physiology — Part 1", "topic": "Germ Layers", "question": "Which one of the following tissues is formed from the endoderm in the developing embryo?", "choices": ["Heart", "Nervous system", "Testicles", "Skin", "Gut"], "correctIndex": 4, "explanation": "The endoderm (inner layer) forms the epithelial lining of the digestive tract (gut, except mouth and anus), liver, pancreas, lungs, trachea, pharynx, larynx, urinary bladder, urethra, and endocrine organs.", "arabicHint": "الـ Endoderm بيعمل بطانة الأمعاء (Gut) والكبد والبنكرياس والرئتين والغدد الصماء."}, {"id": "phys1-q14", "chapter": "Physiology — Part 1", "topic": "Cell & Bacteria", "question": "What is the cellular function of the nucleolus?", "choices": ["Chromosome attachment site", "Nucleic acid sequestration", "DNA repair", "Steroid production", "RNA synthesis"], "correctIndex": 4, "explanation": "The nucleolus is the nuclear structure that transcribes RNA (whereas the nucleus transcribes DNA).", "arabicHint": "الـ Nucleolus مخصوصة للـ RNA، والـ Nucleus للـ DNA."}, {"id": "phys1-q15", "chapter": "Physiology — Part 1", "topic": "Cell & Bacteria", "question": "What is the primary function of the sarcoplasmic reticulum in skeletal muscle cells?", "choices": ["Potassium sequestration", "Steroid synthesis", "Acetylcholinesterase production", "Protein synthesis", "Calcium storage"], "correctIndex": 4, "explanation": "The sarcoplasmic reticulum (SR) is a specialized endoplasmic reticulum in muscle that stores and pumps calcium ions to initiate muscular contraction. Clinically, think of parturient hypocalcemia (milk fever) in dairy cattle.", "arabicHint": "الـ Sarcoplasmic reticulum مخزن الكالسيوم في العضلات (اربطها بالـ Milk fever في الأبقار)."}, {"id": "phys1-q16", "chapter": "Physiology — Part 1", "topic": "Cell & Bacteria", "question": "Which structure is associated with protein synthesis in cells?", "choices": ["Mitochondria", "Golgi apparatus", "Smooth endoplasmic reticulum", "Rough endoplasmic reticulum", "Nucleolus"], "correctIndex": 3, "explanation": "The rough endoplasmic reticulum (RER) uses embedded ribosomes to synthesize polypeptide chains (proteins). The smooth ER (SER) produces lipids and steroids.", "arabicHint": "الـ Rough ER عليه ribosomes فبيصنع بروتين، أما الـ Smooth ER فللدهون والـ steroids."}, {"id": "phys1-q17", "chapter": "Physiology — Part 1", "topic": "Cell & Bacteria", "question": "Which cellular structure processes lipids and proteins for secretion?", "choices": ["Golgi apparatus", "Rough endoplasmic reticulum", "Smooth endoplasmic reticulum", "Nucleolus", "Mitochondria"], "correctIndex": 0, "explanation": "The Golgi apparatus processes proteins (produced by the RER) and lipids (produced by the SER) for secretion in eukaryotic cells.", "arabicHint": "جهاز جولجي (Golgi) هو قسم التغليف والتجهيز للإفراز (secretion)."}, {"id": "phys1-q18", "chapter": "Physiology — Part 1", "topic": "Cell & Bacteria", "question": "What cellular structure synthesizes adenosine triphosphate (ATP)?", "choices": ["Mitochondria", "Nucleolus", "Centriole", "Rough endoplasmic reticulum", "Smooth endoplasmic reticulum"], "correctIndex": 0, "explanation": "Mitochondria are the cellular power plant generating most of the cell's ATP. Clinically, lead poisoning affects mitochondria-rich tissues.", "arabicHint": "الميتوكوندريا (Mitochondria) مصنع الـ ATP — وافتكر ربط زوكو إنها بتتأثر بتسمم الرصاص."}, {"id": "phys1-q19", "chapter": "Physiology — Part 1", "topic": "Cell & Bacteria", "question": "What is an important function of bacterial fimbriae?", "choices": ["Substitute for mitochondria", "Locomotion", "Producing biofilm", "Capturing nutrients", "Attachment"], "correctIndex": 4, "explanation": "Bacterial fimbriae mediate attachment (e.g., E. coli uses fimbriae to attach to the intestinal wall; bacterin vaccines target fimbrial antigens). Flagella are responsible for bacterial locomotion.", "arabicHint": "الـ Fimbriae للالتصاق (Attachment زي E. coli في الأمعاء)، أما الحركة (Locomotion) فدي الـ Flagella."}];
 
 const STORAGE_KEY = 'bcse_pwa_state_v1';
+const SYNC_CFG_KEY = 'bcse_pwa_gist_cfg_v1';
+const GIST_FILENAME = 'bcse-exam-sync.json';
 const DB_NAME = 'bcse_exam_db';
 const DB_STORE = 'state';
 
@@ -635,6 +674,7 @@ let appState = {
   mistakes: [],
   flagged: [],
   lastScore: null,
+  updatedAt: 0,
   settings: {
     shuffleQ: true,
     shuffleC: true,
@@ -642,12 +682,18 @@ let appState = {
   }
 };
 
+let syncConfig = {
+  token: '',
+  gistId: '',
+  autoSync: true,
+  lastSyncedAt: null
+};
+
 let selectedChapter = 'All';
 let selectedTopic = 'All';
-
-// Active session state
 let session = null;
 let timerInterval = null;
+let isSyncing = false;
 
 // --- IndexedDB + localStorage persistence ---
 function openIDB() {
@@ -663,7 +709,19 @@ function openIDB() {
   });
 }
 
+function loadSyncConfig() {
+  try {
+    const raw = localStorage.getItem(SYNC_CFG_KEY);
+    if (raw) syncConfig = Object.assign({ token: '', gistId: '', autoSync: true, lastSyncedAt: null }, JSON.parse(raw));
+  } catch (_) {}
+}
+
+function persistSyncConfig() {
+  try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncConfig)); } catch (_) {}
+}
+
 async function loadState() {
+  loadSyncConfig();
   let loaded = null;
   try {
     const db = await openIDB();
@@ -681,7 +739,6 @@ async function loadState() {
   }
 
   if (loaded && typeof loaded === 'object') {
-    // Merge default questions so updates never lose built-ins
     const map = new Map();
     DEFAULT_QUESTIONS.forEach(q => map.set(q.id, q));
     if (Array.isArray(loaded.questions)) {
@@ -690,16 +747,23 @@ async function loadState() {
     appState.questions = Array.from(map.values());
     appState.mistakes = Array.isArray(loaded.mistakes) ? loaded.mistakes : [];
     appState.flagged = Array.isArray(loaded.flagged) ? loaded.flagged : [];
-    appState.lastScore = loaded.lastScore || null;
+    appState.lastScore = loaded.lastScore ?? null;
+    appState.updatedAt = typeof loaded.updatedAt === 'number' ? loaded.updatedAt : 0;
     appState.settings = Object.assign(
       { shuffleQ: true, shuffleC: true, arabicHints: false },
       loaded.settings || {}
     );
   }
   renderHome();
+  updateSyncBadge();
+
+  if (syncConfig.token && syncConfig.gistId && syncConfig.autoSync && navigator.onLine) {
+    syncWithGist({ silent: true });
+  }
 }
 
-async function saveState() {
+async function saveState(triggerCloud = true) {
+  appState.updatedAt = Date.now();
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (_) {}
   try {
     const db = await openIDB();
@@ -710,6 +774,11 @@ async function saveState() {
       tx.onerror = rej;
     });
   } catch (_) {}
+
+  if (triggerCloud && syncConfig.token && syncConfig.gistId && syncConfig.autoSync && navigator.onLine) {
+    clearTimeout(window._syncDebounce);
+    window._syncDebounce = setTimeout(() => syncWithGist({ silent: true }), 800);
+  }
 }
 
 function showToast(msg) {
@@ -717,8 +786,275 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.remove('hidden');
   clearTimeout(window._toastT);
-  window._toastT = setTimeout(() => t.classList.add('hidden'), 2400);
+  window._toastT = setTimeout(() => t.classList.add('hidden'), 2600);
 }
+
+// --- GitHub Private Gist Cloud Sync ---
+function updateSyncBadge(status = null, msg = null) {
+  const badge = document.getElementById('syncBadge');
+  const txt = document.getElementById('syncStatusText');
+  badge.classList.remove('ok', 'err', 'busy');
+
+  if (status === 'busy') {
+    badge.classList.add('busy');
+    badge.textContent = 'Syncing...';
+    if (txt) txt.textContent = msg || 'Syncing with GitHub Gist...';
+    return;
+  }
+  if (status === 'err') {
+    badge.classList.add('err');
+    badge.textContent = 'Sync Error';
+    if (txt) txt.textContent = msg || 'Sync failed. Check token, Gist ID, or internet.';
+    return;
+  }
+  if (syncConfig.token && syncConfig.gistId) {
+    badge.classList.add('ok');
+    badge.textContent = navigator.onLine ? 'Cloud Synced' : 'Offline (Queued)';
+    if (txt) {
+      const when = syncConfig.lastSyncedAt ? new Date(syncConfig.lastSyncedAt).toLocaleString() : 'Never';
+      txt.textContent = `Connected to Gist ${syncConfig.gistId.slice(0, 8)}… · Last synced: ${when}`;
+    }
+  } else {
+    badge.textContent = 'Local Only';
+    if (txt) txt.textContent = 'Not connected. Add a GitHub token to enable cross-device sync.';
+  }
+}
+
+function gistHeaders() {
+  return {
+    'Authorization': 'Bearer ' + syncConfig.token.trim(),
+    'Accept': 'application/vnd.github+json',
+    'Content-Type': 'application/json'
+  };
+}
+
+async function createNewGist() {
+  const res = await fetch('https://api.github.com/gists', {
+    method: 'POST',
+    headers: gistHeaders(),
+    body: JSON.stringify({
+      description: 'BCSE Exam Simulator — Private Cloud Sync',
+      public: false,
+      files: {
+        [GIST_FILENAME]: {
+          content: JSON.stringify(appState, null, 2)
+        }
+      }
+    })
+  });
+  if (!res.ok) throw new Error('GitHub API ' + res.status);
+  const data = await res.json();
+  syncConfig.gistId = data.id;
+  syncConfig.lastSyncedAt = Date.now();
+  persistSyncConfig();
+  document.getElementById('gistId').value = data.id;
+  return data.id;
+}
+
+async function fetchRemoteGist() {
+  const res = await fetch(`https://api.github.com/gists/${syncConfig.gistId.trim()}`, {
+    headers: gistHeaders(),
+    cache: 'no-store'
+  });
+  if (!res.ok) throw new Error('GitHub API ' + res.status);
+  const data = await res.json();
+  const fileObj = data.files && data.files[GIST_FILENAME];
+  if (!fileObj || !fileObj.content) return null;
+  return JSON.parse(fileObj.content);
+}
+
+async function patchRemoteGist() {
+  const res = await fetch(`https://api.github.com/gists/${syncConfig.gistId.trim()}`, {
+    method: 'PATCH',
+    headers: gistHeaders(),
+    body: JSON.stringify({
+      files: {
+        [GIST_FILENAME]: {
+          content: JSON.stringify(appState, null, 2)
+        }
+      }
+    })
+  });
+  if (!res.ok) throw new Error('GitHub API ' + res.status);
+  syncConfig.lastSyncedAt = Date.now();
+  persistSyncConfig();
+}
+
+function mergeStates(remote) {
+  if (!remote || typeof remote !== 'object') return false;
+  // Union merge questions by id (never lose a question from either device)
+  const map = new Map();
+  DEFAULT_QUESTIONS.forEach(q => map.set(q.id, q));
+  appState.questions.forEach(q => map.set(q.id, q));
+  let remoteHadNewQuestions = false;
+  if (Array.isArray(remote.questions)) {
+    remote.questions.forEach(q => {
+      if (!map.has(q.id)) remoteHadNewQuestions = true;
+      map.set(q.id, q);
+    });
+  }
+  const mergedQuestions = Array.from(map.values());
+  const localHadMoreQuestions = mergedQuestions.length > (Array.isArray(remote.questions) ? remote.questions.length : 0);
+
+  const remoteTs = typeof remote.updatedAt === 'number' ? remote.updatedAt : 0;
+  const localTs = typeof appState.updatedAt === 'number' ? appState.updatedAt : 0;
+
+  appState.questions = mergedQuestions;
+  if (remoteTs > localTs) {
+    appState.mistakes = Array.isArray(remote.mistakes) ? remote.mistakes : appState.mistakes;
+    appState.flagged = Array.isArray(remote.flagged) ? remote.flagged : appState.flagged;
+    appState.lastScore = remote.lastScore ?? appState.lastScore;
+    appState.settings = Object.assign(appState.settings, remote.settings || {});
+    appState.updatedAt = remoteTs;
+  }
+
+  // Return true if cloud needs an update
+  return localTs > remoteTs || localHadMoreQuestions || remoteHadNewQuestions;
+}
+
+async function syncWithGist({ silent = false } = {}) {
+  if (isSyncing) return;
+  if (!syncConfig.token) {
+    if (!silent) openDataModal();
+    return;
+  }
+  if (!navigator.onLine) {
+    if (!silent) showToast('You are offline. Changes saved locally.');
+    updateSyncBadge();
+    return;
+  }
+  isSyncing = true;
+  updateSyncBadge('busy');
+  try {
+    if (!syncConfig.gistId) {
+      await createNewGist();
+      updateSyncBadge();
+      if (!silent) showToast('Private Gist created & synced!');
+    } else {
+      const remote = await fetchRemoteGist();
+      const needsPush = !remote || mergeStates(remote);
+      await saveState(false);
+      renderHome();
+      if (needsPush) {
+        await patchRemoteGist();
+      } else {
+        syncConfig.lastSyncedAt = Date.now();
+        persistSyncConfig();
+      }
+      updateSyncBadge();
+      if (!silent) showToast('Cloud sync complete!');
+    }
+  } catch (err) {
+    updateSyncBadge('err', 'Sync error: ' + err.message);
+    if (!silent) showToast('Sync failed: ' + err.message);
+  } finally {
+    isSyncing = false;
+  }
+}
+
+function quickSync() {
+  if (!syncConfig.token) {
+    openDataModal();
+    showToast('Set up your GitHub Token to enable Cloud Sync.');
+    return;
+  }
+  syncWithGist({ silent: false });
+}
+
+function saveSyncConfig(showMsg = true) {
+  syncConfig.token = document.getElementById('gistToken').value.trim();
+  syncConfig.gistId = document.getElementById('gistId').value.trim();
+  syncConfig.autoSync = document.getElementById('optAutoSync').checked;
+  persistSyncConfig();
+  updateSyncBadge();
+  if (showMsg) showToast('Sync settings saved.');
+}
+
+async function saveAndSyncNow() {
+  saveSyncConfig(false);
+  if (!syncConfig.token) { showToast('Please enter a GitHub Token first.'); return; }
+  await syncWithGist({ silent: false });
+}
+
+async function manualPullGist() {
+  saveSyncConfig(false);
+  if (!syncConfig.token || !syncConfig.gistId) {
+    showToast('Enter both Token and Gist ID to pull.');
+    return;
+  }
+  updateSyncBadge('busy', 'Pulling from cloud...');
+  try {
+    const remote = await fetchRemoteGist();
+    if (!remote) throw new Error('Empty Gist');
+    const map = new Map();
+    DEFAULT_QUESTIONS.forEach(q => map.set(q.id, q));
+    if (Array.isArray(remote.questions)) remote.questions.forEach(q => map.set(q.id, q));
+    appState.questions = Array.from(map.values());
+    appState.mistakes = Array.isArray(remote.mistakes) ? remote.mistakes : [];
+    appState.flagged = Array.isArray(remote.flagged) ? remote.flagged : [];
+    appState.lastScore = remote.lastScore ?? null;
+    appState.settings = Object.assign(appState.settings, remote.settings || {});
+    appState.updatedAt = remote.updatedAt || Date.now();
+    syncConfig.lastSyncedAt = Date.now();
+    persistSyncConfig();
+    await saveState(false);
+    renderHome();
+    updateSyncBadge();
+    showToast('Pulled latest data from cloud!');
+  } catch (err) {
+    updateSyncBadge('err', 'Pull failed: ' + err.message);
+    showToast('Pull failed: ' + err.message);
+  }
+}
+
+async function manualPushGist() {
+  saveSyncConfig(false);
+  if (!syncConfig.token) { showToast('Enter a GitHub Token first.'); return; }
+  updateSyncBadge('busy', 'Pushing to cloud...');
+  try {
+    appState.updatedAt = Date.now();
+    if (!syncConfig.gistId) {
+      await createNewGist();
+    } else {
+      await patchRemoteGist();
+    }
+    await saveState(false);
+    updateSyncBadge();
+    showToast('Pushed local data to cloud!');
+  } catch (err) {
+    updateSyncBadge('err', 'Push failed: ' + err.message);
+    showToast('Push failed: ' + err.message);
+  }
+}
+
+function disconnectGist() {
+  if (!confirm('Disconnect Cloud Sync on this device? Your local questions and progress will remain safe.')) return;
+  syncConfig = { token: '', gistId: '', autoSync: true, lastSyncedAt: null };
+  persistSyncConfig();
+  document.getElementById('gistToken').value = '';
+  document.getElementById('gistId').value = '';
+  updateSyncBadge();
+  showToast('Disconnected from Cloud Sync.');
+}
+
+async function copyGistId() {
+  const id = document.getElementById('gistId').value.trim();
+  if (!id) { showToast('No Gist ID yet.'); return; }
+  try {
+    await navigator.clipboard.writeText(id);
+    showToast('Gist ID copied!');
+  } catch (_) {
+    showToast('Copy failed — select and copy manually.');
+  }
+}
+
+window.addEventListener('online', () => {
+  updateSyncBadge();
+  if (syncConfig.token && syncConfig.gistId && syncConfig.autoSync) {
+    syncWithGist({ silent: true });
+  }
+});
+window.addEventListener('offline', () => updateSyncBadge());
 
 // --- Helpers ---
 function shuffleArray(arr) {
@@ -771,32 +1107,20 @@ function renderHome() {
   document.getElementById('btnStartFlagged').disabled = appState.flagged.length === 0;
 }
 
-function selectChapter(ch) {
-  selectedChapter = ch;
-  selectedTopic = 'All';
-  renderHome();
-}
-
-function selectTopic(tp) {
-  selectedTopic = tp;
-  renderHome();
-}
+function selectChapter(ch) { selectedChapter = ch; selectedTopic = 'All'; renderHome(); }
+function selectTopic(tp) { selectedTopic = tp; renderHome(); }
 
 function saveSettingsFromHome() {
   appState.settings.shuffleQ = document.getElementById('optShuffleQ').checked;
   appState.settings.shuffleC = document.getElementById('optShuffleC').checked;
   appState.settings.arabicHints = document.getElementById('optArabic').checked;
-  saveState();
+  saveState(true);
 }
 
 // --- Start Session ---
 function getFilteredPool(mode) {
-  if (mode === 'mistakes') {
-    return appState.questions.filter(q => appState.mistakes.includes(q.id));
-  }
-  if (mode === 'flagged') {
-    return appState.questions.filter(q => appState.flagged.includes(q.id));
-  }
+  if (mode === 'mistakes') return appState.questions.filter(q => appState.mistakes.includes(q.id));
+  if (mode === 'flagged') return appState.questions.filter(q => appState.flagged.includes(q.id));
   return appState.questions.filter(q =>
     (selectedChapter === 'All' || q.chapter === selectedChapter) &&
     (selectedTopic === 'All' || q.topic === selectedTopic)
@@ -805,25 +1129,17 @@ function getFilteredPool(mode) {
 
 function startSession(mode, customPool = null) {
   let pool = customPool ? customPool.slice() : getFilteredPool(mode);
-  if (pool.length === 0) {
-    showToast('No questions available for this selection.');
-    return;
-  }
-
-  if (appState.settings.shuffleQ) {
-    pool = shuffleArray(pool);
-  }
+  if (pool.length === 0) { showToast('No questions available for this selection.'); return; }
+  if (appState.settings.shuffleQ) pool = shuffleArray(pool);
 
   const items = pool.map(q => {
     let order = q.choices.map((_, idx) => idx);
-    if (appState.settings.shuffleC) {
-      order = shuffleArray(order);
-    }
+    if (appState.settings.shuffleC) order = shuffleArray(order);
     return {
       q,
-      choiceOrder: order, // displayIdx -> originalIdx
+      choiceOrder: order,
       selectedDisplayIdx: null,
-      struck: {}, // displayIdx -> bool
+      struck: {},
       inlineArabicOpen: !!appState.settings.arabicHints
     };
   });
@@ -831,14 +1147,7 @@ function startSession(mode, customPool = null) {
   const isTimed = mode === 'exam';
   const totalSec = Math.ceil(items.length * 58.67);
 
-  session = {
-    mode, // 'exam' | 'study' | 'mistakes' | 'flagged'
-    reviewing: false,
-    items,
-    idx: 0,
-    remainingSec: totalSec,
-    originalPool: pool
-  };
+  session = { mode, reviewing: false, items, idx: 0, remainingSec: totalSec, originalPool: pool };
 
   document.getElementById('viewHome').classList.add('hidden');
   document.getElementById('viewResults').classList.add('hidden');
@@ -847,6 +1156,7 @@ function startSession(mode, customPool = null) {
   document.getElementById('bottomBar').classList.remove('hidden');
 
   document.getElementById('btnData').classList.add('hidden');
+  document.getElementById('btnSyncQuick').classList.add('hidden');
   document.getElementById('btnHome').classList.remove('hidden');
   document.getElementById('btnCalc').classList.remove('hidden');
   document.getElementById('btnFlag').classList.remove('hidden');
@@ -854,8 +1164,7 @@ function startSession(mode, customPool = null) {
   const timerPill = document.getElementById('timerPill');
   clearInterval(timerInterval);
   if (isTimed) {
-    timerPill.classList.remove('hidden');
-    timerPill.classList.remove('low');
+    timerPill.classList.remove('hidden', 'low');
     timerPill.textContent = formatTime(session.remainingSec);
     timerInterval = setInterval(() => {
       if (!session || session.reviewing) return;
@@ -924,7 +1233,6 @@ function renderQuestion() {
     `;
   }).join('');
 
-  // Explanation box
   const expBox = document.getElementById('expBox');
   if (isLocked) {
     const chosenOrig = item.selectedDisplayIdx !== null ? item.choiceOrder[item.selectedDisplayIdx] : -1;
@@ -960,18 +1268,12 @@ function renderQuestion() {
     expBox.classList.add('hidden');
   }
 
-  // Bottom controls
   document.getElementById('btnPrev').disabled = session.idx === 0;
   const isLast = session.idx === total - 1;
   document.getElementById('btnNext').classList.toggle('hidden', isLast);
   const btnSub = document.getElementById('btnSubmit');
-  if (session.reviewing) {
-    btnSub.classList.toggle('hidden', !isLast);
-    btnSub.textContent = 'Back to Results';
-  } else {
-    btnSub.classList.toggle('hidden', !isLast);
-    btnSub.textContent = session.mode === 'exam' ? 'Submit Exam' : 'Finish Session';
-  }
+  btnSub.classList.toggle('hidden', !isLast);
+  btnSub.textContent = session.reviewing ? 'Back to Results' : (session.mode === 'exam' ? 'Submit Exam' : 'Finish Session');
 }
 
 function selectChoice(dispIdx) {
@@ -1002,7 +1304,7 @@ function toggleFlagCurrent() {
   const i = appState.flagged.indexOf(id);
   if (i >= 0) appState.flagged.splice(i, 1);
   else appState.flagged.push(id);
-  saveState();
+  saveState(true);
   renderQuestion();
 }
 
@@ -1010,16 +1312,11 @@ function updateMistakeRecord(qId, isCorrect) {
   const idx = appState.mistakes.indexOf(qId);
   if (isCorrect && idx >= 0) appState.mistakes.splice(idx, 1);
   else if (!isCorrect && idx === -1) appState.mistakes.push(qId);
-  saveState();
+  saveState(true);
 }
 
-function prevQuestion() {
-  if (session.idx > 0) { session.idx--; renderQuestion(); window.scrollTo(0, 0); }
-}
-
-function nextQuestion() {
-  if (session.idx < session.items.length - 1) { session.idx++; renderQuestion(); window.scrollTo(0, 0); }
-}
+function prevQuestion() { if (session.idx > 0) { session.idx--; renderQuestion(); window.scrollTo(0, 0); } }
+function nextQuestion() { if (session.idx < session.items.length - 1) { session.idx++; renderQuestion(); window.scrollTo(0, 0); } }
 
 // --- Navigator ---
 function openNavigator() {
@@ -1028,10 +1325,7 @@ function openNavigator() {
   const firstChip = document.querySelector('#navFilters .chip');
   renderNavGrid('all', firstChip);
 }
-
-function closeNavigator() {
-  document.getElementById('modalNav').classList.add('hidden');
-}
+function closeNavigator() { document.getElementById('modalNav').classList.add('hidden'); }
 
 function renderNavGrid(filter, chipEl) {
   document.querySelectorAll('#navFilters .chip').forEach(c => c.classList.remove('selected'));
@@ -1057,38 +1351,31 @@ function renderNavGrid(filter, chipEl) {
   }).join('') || '<p style="color:var(--muted); font-size:13px;">No items match this filter.</p>';
 }
 
-function jumpTo(i) {
-  session.idx = i;
-  closeNavigator();
-  renderQuestion();
-  window.scrollTo(0, 0);
-}
+function jumpTo(i) { session.idx = i; closeNavigator(); renderQuestion(); window.scrollTo(0, 0); }
 
 // --- Finish & Results ---
 function finishSession(forced = false) {
-  if (session.reviewing) {
-    showResultsScreen();
-    return;
-  }
+  if (session.reviewing) { showResultsScreen(); return; }
   const unanswered = session.items.filter(it => it.selectedDisplayIdx === null).length;
   if (!forced && unanswered > 0) {
     if (!confirm(`You have ${unanswered} unanswered item(s). Submit anyway?`)) return;
   }
 
   clearInterval(timerInterval);
-
   let correct = 0;
   session.items.forEach(it => {
     const isRight = it.selectedDisplayIdx !== null && it.choiceOrder[it.selectedDisplayIdx] === it.q.correctIndex;
     if (isRight) correct++;
     if (session.mode === 'exam') {
-      updateMistakeRecord(it.q.id, isRight);
+      const idx = appState.mistakes.indexOf(it.q.id);
+      if (isRight && idx >= 0) appState.mistakes.splice(idx, 1);
+      else if (!isRight && idx === -1) appState.mistakes.push(it.q.id);
     }
   });
 
   const pct = Math.round((correct / session.items.length) * 100);
   appState.lastScore = pct;
-  saveState();
+  saveState(true);
 
   session.lastCorrect = correct;
   session.lastPct = pct;
@@ -1131,12 +1418,11 @@ function enterReviewMode() {
   window.scrollTo(0, 0);
 }
 
-function retakeReshuffled() {
-  startSession(session.mode, session.originalPool);
-}
+function retakeReshuffled() { startSession(session.mode, session.originalPool); }
 
 function confirmExitToHome() {
-  if (session && !session.reviewing && !document.getElementById('viewResults').classList.contains('hidden') === false) {
+  const resultsHidden = document.getElementById('viewResults').classList.contains('hidden');
+  if (session && !session.reviewing && resultsHidden) {
     if (!confirm('Exit current session and return to dashboard?')) return;
   }
   goHome();
@@ -1154,8 +1440,10 @@ function goHome() {
   document.getElementById('btnFlag').classList.add('hidden');
   document.getElementById('btnHome').classList.add('hidden');
   document.getElementById('btnData').classList.remove('hidden');
+  document.getElementById('btnSyncQuick').classList.remove('hidden');
   document.getElementById('viewHome').classList.remove('hidden');
   renderHome();
+  updateSyncBadge();
 }
 
 // --- 4-Function Calculator ---
@@ -1185,8 +1473,14 @@ function calcEquals() {
   updateCalc();
 }
 
-// --- Data & Sync ---
-function openDataModal() { document.getElementById('modalData').classList.remove('hidden'); }
+// --- Data & Sync Modal ---
+function openDataModal() {
+  document.getElementById('gistToken').value = syncConfig.token || '';
+  document.getElementById('gistId').value = syncConfig.gistId || '';
+  document.getElementById('optAutoSync').checked = !!syncConfig.autoSync;
+  updateSyncBadge();
+  document.getElementById('modalData').classList.remove('hidden');
+}
 function closeDataModal() { document.getElementById('modalData').classList.add('hidden'); }
 
 function importJSON() {
@@ -1223,7 +1517,7 @@ function importJSON() {
       });
     });
     appState.questions = Array.from(map.values());
-    saveState();
+    saveState(true);
     renderHome();
     document.getElementById('importArea').value = '';
     closeDataModal();
@@ -1258,7 +1552,7 @@ function resetProgress() {
   appState.mistakes = [];
   appState.flagged = [];
   appState.lastScore = null;
-  saveState();
+  saveState(true);
   renderHome();
   closeDataModal();
   showToast('Progress cleared.');
