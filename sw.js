@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bcse-exam-pwa-v2';
+const CACHE_NAME = 'bcse-exam-pwa-v3';
 const ASSETS = [
   './',
   './index.html',

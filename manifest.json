@@ -1,7 +1,7 @@
 {
   "name": "BCSE Exam Simulator",
   "short_name": "BCSE Exam",
-  "description": "Offline-first Prometric-style BCSE Exam Simulator with Zuku Q&A Bank & Cloud Sync",
+  "description": "Offline-first Prometric-style BCSE Exam Simulator with Exhibits, Zuku Q&A Bank & Cloud Sync",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

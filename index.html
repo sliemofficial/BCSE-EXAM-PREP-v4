@@ -356,6 +356,53 @@
       width: 100%; min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12px; padding: 10px; border: 1px solid var(--border); border-radius: 6px;
     }
+
+    /* Exhibit Image & Lightbox Zoom */
+    .exhibit-wrap {
+      margin: 0 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: #f8fafc;
+      padding: 10px;
+    }
+    .exhibit-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--navy);
+    }
+    .exhibit-btn {
+      background: var(--navy); color: #fff; font-size: 12px; font-weight: 600;
+      padding: 4px 10px; border-radius: 5px;
+    }
+    .exhibit-img {
+      display: block; max-width: 100%; max-height: 260px; margin: 0 auto;
+      border-radius: 5px; border: 1px solid var(--border); cursor: zoom-in;
+      background: #fff; object-fit: contain;
+    }
+    .exhibit-caption {
+      font-size: 12px; color: var(--muted); text-align: center; margin-top: 6px;
+    }
+    .exhibit-missing {
+      font-size: 12px; color: var(--amber); background: var(--amber-bg);
+      border: 1px dashed #e2a43b; border-radius: 6px; padding: 8px 10px;
+      text-align: center;
+    }
+    .lightbox-modal {
+      max-width: 96vw; width: 96vw; max-height: 92vh; height: 92vh;
+    }
+    .lightbox-body {
+      flex: 1; overflow: auto; background: #0f172a;
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px; -webkit-overflow-scrolling: touch;
+    }
+    .lightbox-img {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      transition: transform 0.2s ease; cursor: zoom-in;
+      border-radius: 4px; background: #fff;
+    }
+    .lightbox-img.zoomed {
+      max-width: none; max-height: none; width: 185%; cursor: zoom-out;
+    }
+
     .toast {
       position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
       background: #111827; color: #fff; padding: 9px 16px; border-radius: 999px;
@@ -482,6 +529,15 @@
           <span id="qStrikeHint">Tip: Tap S̶ to strike out eliminated choices</span>
         </div>
         <div class="q-stem" id="qStem"></div>
+        <div class="exhibit-wrap hidden" id="qExhibitWrap">
+          <div class="exhibit-bar">
+            <span>Exhibit Image</span>
+            <button class="exhibit-btn" onclick="openExhibitLightbox('q')">🔍 Zoom Exhibit</button>
+          </div>
+          <img id="qExhibitImg" class="exhibit-img" alt="Question Exhibit" onclick="openExhibitLightbox('q')" onerror="handleExhibitError('q')" />
+          <div id="qExhibitMissing" class="exhibit-missing hidden"></div>
+          <div id="qExhibitCaption" class="exhibit-caption hidden"></div>
+        </div>
         <div class="choices" id="qChoices"></div>
 
         <!-- Explanation Box (Study Mode or Post-Exam Review) -->
@@ -491,6 +547,14 @@
             <button class="ar-toggle-btn hidden" id="btnInlineArabic" onclick="toggleInlineArabic()">Show Arabic Hint</button>
           </div>
           <p class="exp-text" id="expText"></p>
+          <div class="exhibit-wrap hidden" id="expExhibitWrap" style="margin-top:10px; margin-bottom:0;">
+            <div class="exhibit-bar">
+              <span>Reference Diagram</span>
+              <button class="exhibit-btn" onclick="openExhibitLightbox('exp')">🔍 Zoom</button>
+            </div>
+            <img id="expExhibitImg" class="exhibit-img" alt="Explanation Exhibit" onclick="openExhibitLightbox('exp')" onerror="handleExhibitError('exp')" />
+            <div id="expExhibitMissing" class="exhibit-missing hidden"></div>
+          </div>
           <div class="ar-hint hidden" id="arHintBox"></div>
         </div>
       </div>
@@ -654,6 +718,22 @@
       </div>
       <div class="modal-foot">
         <button class="btn" onclick="closeDataModal()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXHIBIT LIGHTBOX MODAL -->
+  <div class="modal-backdrop hidden" id="modalExhibit" onclick="if(event.target===this) closeExhibitLightbox()">
+    <div class="modal lightbox-modal">
+      <div class="modal-head">
+        <span id="lightboxTitle">Exhibit Viewer</span>
+        <div style="display:flex; gap:6px;">
+          <button class="tb-btn" id="btnToggleZoom" onclick="toggleExhibitZoom()">Zoom 2x</button>
+          <button class="tb-btn" onclick="closeExhibitLightbox()">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-body" id="lightboxBody">
+        <img id="lightboxImg" class="lightbox-img" alt="Zoomed Exhibit" onclick="toggleExhibitZoom()" />
       </div>
     </div>
   </div>
@@ -1202,6 +1282,7 @@ function renderQuestion() {
   document.getElementById('subCounter').textContent = `${session.idx + 1} of ${total}`;
   document.getElementById('qTopicTag').textContent = q.topic;
   document.getElementById('qStem').textContent = q.question;
+  renderExhibit('q', q.image, q.imageCaption);
 
   const isFlagged = appState.flagged.includes(q.id);
   const btnFlag = document.getElementById('btnFlag');
@@ -1247,6 +1328,7 @@ function renderQuestion() {
           ? `Unanswered — Correct Answer: ${letters[correctDispIdx]}`
           : `Incorrect — Correct Answer: ${letters[correctDispIdx]}`);
     document.getElementById('expText').textContent = q.explanation;
+    renderExhibit('exp', q.explanationImage, '');
 
     const btnAr = document.getElementById('btnInlineArabic');
     const arBox = document.getElementById('arHintBox');
@@ -1513,7 +1595,10 @@ function importJSON() {
         choices: q.choices,
         correctIndex: q.correctIndex,
         explanation: q.explanation || '',
-        arabicHint: q.arabicHint || ''
+        arabicHint: q.arabicHint || '',
+        image: q.image || '',
+        imageCaption: q.imageCaption || '',
+        explanationImage: q.explanationImage || ''
       });
     });
     appState.questions = Array.from(map.values());
@@ -1556,6 +1641,63 @@ function resetProgress() {
   renderHome();
   closeDataModal();
   showToast('Progress cleared.');
+}
+
+// --- Exhibit Viewer & Zoom ---
+let currentExhibitSrc = { q: '', exp: '' };
+
+function renderExhibit(kind, src, caption) {
+  const wrap = document.getElementById(kind === 'q' ? 'qExhibitWrap' : 'expExhibitWrap');
+  const img = document.getElementById(kind === 'q' ? 'qExhibitImg' : 'expExhibitImg');
+  const miss = document.getElementById(kind === 'q' ? 'qExhibitMissing' : 'expExhibitMissing');
+  const cap = kind === 'q' ? document.getElementById('qExhibitCaption') : null;
+
+  currentExhibitSrc[kind] = src || '';
+  if (!src) {
+    wrap.classList.add('hidden');
+    return;
+  }
+  wrap.classList.remove('hidden');
+  miss.classList.add('hidden');
+  img.classList.remove('hidden');
+  img.src = src;
+  if (cap) {
+    if (caption) {
+      cap.textContent = caption;
+      cap.classList.remove('hidden');
+    } else {
+      cap.classList.add('hidden');
+    }
+  }
+}
+
+function handleExhibitError(kind) {
+  const img = document.getElementById(kind === 'q' ? 'qExhibitImg' : 'expExhibitImg');
+  const miss = document.getElementById(kind === 'q' ? 'qExhibitMissing' : 'expExhibitMissing');
+  img.classList.add('hidden');
+  miss.classList.remove('hidden');
+  miss.textContent = `Exhibit image not found (${currentExhibitSrc[kind]}). Upload this file into the images/ folder in your GitHub repo.`;
+}
+
+function openExhibitLightbox(kind) {
+  const src = currentExhibitSrc[kind];
+  if (!src) return;
+  const img = document.getElementById('lightboxImg');
+  img.src = src;
+  img.classList.remove('zoomed');
+  document.getElementById('btnToggleZoom').textContent = 'Zoom 2x';
+  document.getElementById('lightboxTitle').textContent = kind === 'q' ? 'Question Exhibit' : 'Reference Diagram';
+  document.getElementById('modalExhibit').classList.remove('hidden');
+}
+
+function closeExhibitLightbox() {
+  document.getElementById('modalExhibit').classList.add('hidden');
+}
+
+function toggleExhibitZoom() {
+  const img = document.getElementById('lightboxImg');
+  const zoomed = img.classList.toggle('zoomed');
+  document.getElementById('btnToggleZoom').textContent = zoomed ? 'Fit Screen' : 'Zoom 2x';
 }
 
 // --- Service Worker Registration ---
